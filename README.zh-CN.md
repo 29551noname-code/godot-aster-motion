@@ -34,7 +34,12 @@
 
 输入 **看向镜头，挥两次手，鞠躬**，按 **Ctrl + Enter** 播放。按空格暂停，用左右键逐帧查看。
 
+<details>
+<summary>查看动作口令和时间线界面</summary>
+
 ![关节人偶的动作输入框、播放时间线和接触检查](docs/score-preview.png)
+
+</details>
 
 预览窗口能识别[内置口令](docs/motion-score.zh-CN.md)。要用自己的语言模型编排动作，可以让模型按[请求格式](agent/request.schema.json)输出 JSON，用[本地动作接口](agent/README.md)的 `validate` 检查，再由游戏决定是否执行。
 
@@ -57,6 +62,21 @@ Windows 下接收模型输出时请使用[匿名管道示例](agent/README.md)�
 - `FittedPatch` 用三个控制点模拟一小片表面的形变和恢复。`PracticeCues` 提供五组练习输入，`PracticePad` 按实际接触判定拳靶命中。
 
 [版本记录](CHANGELOG.md)列出了测试范围。换上自己的角色后，仍需标定碰撞体、手指和衣料接触点。
+
+## Aster 02 · 第三拳命中
+
+<table>
+<tr>
+<td width="46%"><a href="docs/preview.png"><img src="docs/preview.png" alt="Aster 02 一手护在面前，另一拳压住靶垫，靶架向后滑动。" width="460"></a></td>
+<td width="54%" valign="middle">
+
+第 237 帧，第三拳把靶垫压到最深。继续看慢放，靶架还在后退，靶垫已经开始回弹。
+
+[拳靶脚本](addons/aster_motion/practice_pad.gd)分别计算靶垫压缩量和靶架位移。你可以用[接触测试](tests/test_fitted_patch.gd)检查命中和打空。
+
+</td>
+</tr>
+</table>
 
 ## 把动作接到自己的角色上
 
@@ -147,8 +167,6 @@ func update_shape(motion, dt: float, support: Vector2, grip: Vector2) -> float:
 
 模型预览把位移放大 **8 倍**，方便看出细微变化。曲线和数字仍以毫米显示原始位移。示例中的左右指角色的左右。
 
-![实验台左侧是双色骨架，右侧是屈肘、屈膝、脚底承重、握力和位移曲线](docs/preview.png)
-
 </details>
 
 <details>
@@ -176,4 +194,4 @@ godot --headless --script res://tests/test_fitted_patch.gd
 
 ## 许可与演示画面
 
-代码、程序化示例和文档采用 [MIT 许可证](LICENSE)。演示视频和动图取自 Aster 02 公模工坊和《绯月宫邸》V24，单独展示，不在 MIT 许可范围内。《绯月宫邸》是《东方 Project》的非官方同人作品，原作 ZUN／上海爱丽丝幻乐团。仓库未附带角色模型和私有训练工程。
+代码、程序化示例和文档采用 [MIT 许可证](LICENSE)。拳靶截图、演示视频和动图取自 Aster 02 公模工坊和《绯月宫邸》V24，单独展示，不在 MIT 许可范围内。《绯月宫邸》是《东方 Project》的非官方同人作品，原作 ZUN／上海爱丽丝幻乐团。仓库未附带角色模型和私有训练工程。

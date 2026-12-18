@@ -34,7 +34,12 @@ Open the demo’s `project.godot` in Godot 4.5.1 or 4.8 on Windows. Open [Motion
 
 Paste **看向镜头，挥两次手，鞠躬** and press **Ctrl + Enter**. The character faces the camera, waves twice and bows. Press **Space** to pause, then use **←** and **→** to step through the motion.
 
+<details>
+<summary>Show the cue editor and timeline</summary>
+
 ![Procedural character preview with a command field and a timeline](docs/score-preview.png)
+
+</details>
 
 The preview understands a [built-in set of Chinese cues](docs/motion-score.zh-CN.md). For free-form input, give your own language model the [JSON request schema](agent/request.schema.json). Run `validate` in the [local API](agent/README.md) and let your game decide which actions to play.
 
@@ -57,6 +62,21 @@ On Windows, use the [stdin pipe example](agent/README.md) for model output. Redi
 - `FittedPatch` models a small surface with three control points. `PracticeCues` supplies five sets of training inputs. `PracticePad` registers hits from contact with the target.
 
 See the [changelog](CHANGELOG.md) for test coverage. Adjust collision shapes and fingertip contact points to fit your character and clothing.
+
+## Aster 02 · The third punch
+
+<table>
+<tr>
+<td width="46%"><a href="docs/preview.png"><img src="docs/preview.png" alt="Aster 02 holds one hand up and drives the other into a padded target on sliding rails." width="460"></a></td>
+<td width="54%" valign="middle">
+
+At frame 237 the pad reaches peak compression. Watch the slow replay. The foam starts to spring back while the carriage is still moving away.
+
+[PracticePad](addons/aster_motion/practice_pad.gd) tracks foam compression and carriage travel separately. The [contact test](tests/test_fitted_patch.gd) checks hits and misses.
+
+</td>
+</tr>
+</table>
 
 ## Connect your character
 
@@ -156,8 +176,6 @@ Open `project.godot` in Godot and press **F5**. Use Godot 4.5.1 or 4.8 stable on
 - Choose **Calf** and **Compression**. Raise the left foot load and leave the right at zero. Only the left trace should rise.
 - The preview amplifies displacement **8×**. The graph shows the original values in millimetres.
 
-![A split-color articulated rig with elbow, knee, foot and grip controls next to a live displacement graph](docs/preview.png)
-
 </details>
 
 <details>
@@ -216,4 +234,4 @@ The tests cover agent requests, breathing and pose restoration, two rig layouts,
 
 ## License and footage
 
-The [MIT license](LICENSE) covers the code, procedural examples and documentation. The videos and animated previews show the Aster 02 workshop and *绯月宫邸* V24, an unofficial Touhou Project fan work. Original work by ZUN / Team Shanghai Alice. The footage is outside the MIT license. The character models and training project remain private.
+The [MIT license](LICENSE) covers the code, procedural examples and documentation. The punch still, videos and animated previews show the Aster 02 workshop and *绯月宫邸* V24, an unofficial Touhou Project fan work. Original work by ZUN / Team Shanghai Alice. The MIT license excludes these images and videos. The character models and training project remain private.
