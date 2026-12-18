@@ -1,6 +1,8 @@
 # Aster Motion for Godot
 
-[中文说明](README.zh-CN.md) · [Install the add-on](https://github.com/29551noname-code/godot-aster-motion/releases/latest) · [MIT license](LICENSE)
+[中文说明](README.zh-CN.md) · [V24 demo project](https://github.com/29551noname-code/godot-aster-motion/releases/download/v0.3.0-preview.3/aster-motion-0.3.0-preview.3.zip) · [Add-on only](https://github.com/29551noname-code/godot-aster-motion/releases/download/v0.3.0-preview.3/aster-motion-addon-0.3.0-preview.3.zip) · [Release notes](https://github.com/29551noname-code/godot-aster-motion/releases/tag/v0.3.0-preview.3) · [MIT license](LICENSE)
+
+Walk three steps while waving, turn and jump. Aster Motion turns cues into skeletal poses and movement signals. Reuse the sequence on another rig, then fit the contact points to the new character.
 
 <table>
 <tr>
@@ -13,25 +15,65 @@
 <sub>9.8 s · 1440p60 · MP4</sub>
 </td>
 </tr>
+<tr>
+<td width="68%"><a href="https://github.com/29551noname-code/godot-aster-motion/releases/download/v0.3.0-preview.3/aster-v24-balcony.mp4"><img src="docs/showcase/aster-v24-balcony.webp" alt="Remilia sways on a balcony. A close-up shows both palms and fingertips moving with her sash." width="720"></a></td>
+<td valign="middle" width="32%">
+<strong>Balcony sway · Hands on fabric</strong>
+<p>At four seconds the camera moves in. Watch how both palms and fingertips follow the sash as Remilia turns.</p>
+<a href="https://github.com/29551noname-code/godot-aster-motion/releases/download/v0.3.0-preview.3/aster-v24-balcony.mp4"><strong>Download the original video</strong></a><br>
+<sub>12 s · 1080p72 · MP4</sub>
+</td>
+</tr>
 </table>
 
-This recording uses the V24 workshop’s punch-pad preset. AI and natural language input require a separate integration in the host project.
+The punch comparison uses the V24 workshop’s training preset. The balcony scene includes hand and clothing adjustments specific to this character. The public demos run offline with procedural rigs and meshes.
 
-Aster Motion reads a posed `Skeleton3D` and estimates local surface motion for eight regions on each side of the body. Bend an elbow, change grip or shift weight onto a foot. The add-on returns muscle displacement, sliding, compression and inertial offset. Your rig and animation keep control of the bones.
+## Make the character wave twice
 
-![A split-color articulated rig with elbow, knee, foot and grip controls next to a live displacement graph](docs/preview.png)
+Open the demo’s `project.godot` in Godot 4.5.1 or 4.8 on Windows. Open [Motion preview](demo/score_preview.tscn) and press **F6**.
 
-## Try the lab
+Paste **看向镜头，挥两次手，鞠躬** and press **Ctrl + Enter**. The character faces the camera, waves twice and bows. Press **Space** to pause, then use **←** and **→** to step through the motion.
 
-Open `project.godot` in Godot and press **F5**. Tested with Godot 4.8 stable on Windows. The demo builds its own skeleton and geometry in GDScript.
+![Procedural character preview with a command field and a timeline](docs/score-preview.png)
 
-- Press **Space** to pause, drag the stage to orbit and press **R** to reset.
-- Choose **Calf** and **Compression**. Raise the left foot load and leave the right at zero. Only the left trace should rise.
-- The preview amplifies displacement **8×**. The graph shows the original values in millimetres.
+The preview understands a [built-in set of Chinese cues](docs/motion-score.zh-CN.md). For free-form input, give your own language model the [JSON request schema](agent/request.schema.json). Run `validate` in the [local API](agent/README.md) and let your game decide which actions to play.
 
-## Add a character
+## Preview a sequence from the command line
 
-Copy `addons/aster_motion` into your project. Enable **Aster Motion** in Project Settings → Plugins to add an **AsterMotion3D** node under a skeleton. Its default path points to the parent. In automatic mode, set `contact` and `grip` and connect the `sampled` signal. Adjust process order so the node sees the final pose.
+Run this [example request](agent/examples/walk.json) from the project root. It previews three strides with a left-hand wave, a 90° right turn and one jump at 60 Hz. The final sample should report `motor.jumps` equal to 1.
+
+```sh
+godot --headless --no-header --script res://agent/cli.gd -- --request agent/examples/walk.json
+```
+
+On Windows, use the [stdin pipe example](agent/README.md) for model output. Redirecting a regular file into `--stdin` can report `too_large` at end of file.
+
+## Reuse motion across rigs in V24
+
+[0.3.0-preview.3](https://github.com/29551noname-code/godot-aster-motion/releases/tag/v0.3.0-preview.3) records poses using 54 anatomical roles. Your rig can keep its extra helper bones. [Bind the new skeleton and replay a sequence](docs/retarget.md) to check turns, foot placement and hand contact.
+
+- `MotionQueue` waits for a landing or stride boundary before switching actions. The game sets the clock.
+- `MotionDigits.relax()` gives idle fingers a gentle curl. Your controller takes over for gestures, grips and contact.
+- `FittedPatch` models a small surface with three control points. `PracticeCues` supplies five sets of training inputs. `PracticePad` registers hits from contact with the target.
+
+See the [changelog](CHANGELOG.md) for test coverage. Adjust collision shapes and fingertip contact points to fit your character and clothing.
+
+## Connect your character
+
+Copy [`addons/aster_motion`](addons/aster_motion) and its license into your project. Enable **Aster Motion** in Project Settings → Plugins. Add **AsterPerformer3D** under `Skeleton3D` and set `autoplay` or call `say()`. After animation and inverse kinematics run, **AsterMotion3D** can sample the final pose to estimate muscle displacement, sliding, compression and inertia.
+
+| Task | Guide |
+| --- | --- |
+| Coordinate turns, gaze and fingertips on a garment edge | [Hands and seams (中文)](docs/seam-turn.zh-CN.md) |
+| Mix expressions with two-hand contact and standing poses | [Performance rig (中文)](docs/performance-rig.zh-CN.md) |
+| Limit sliding, transfer weight and brake | [Contact IK (中文)](docs/contact-rig.zh-CN.md) · [Locomotion (中文)](docs/locomotion.zh-CN.md) · [Foot support](docs/sole_support.md) |
+| Share a breathing cycle across the chest, neck and collarbones | [Breathing and pose](docs/breath.md) |
+| Fit helper bones, predict contact and apply surface offsets | [Rig integration (中文)](docs/aster21.zh-CN.md) · [Local deformation](docs/local_deformation.md) |
+
+<details>
+<summary>Bone mapping, GDScript example and 16 output channels</summary>
+
+The default path for **AsterMotion3D** points to the parent. In automatic mode, set `contact` and `grip` and connect the `sampled` signal. Adjust process order so the node sees the final pose.
 
 For manual control, preload the script. Call `step()` once after animation and inverse kinematics. This example works on a character with a child named `Skeleton3D`. Replace the three bone names with the ones on your rig.
 
@@ -71,8 +113,6 @@ func sample_pose(dt: float, feet: Vector2, hands: Vector2) -> float:
 | Right side | Replace `left_` with `right_` |
 | Optional references | `chest`, `left_shoulder`, `right_shoulder` |
 
-## Use the output
-
 Each array has 16 slots. Each pair is **left, right** in this order.
 
 | Indices | Region | Indices | Region |
@@ -86,26 +126,94 @@ Each array has 16 slots. Each pair is **left, right** in this order.
 
 Use one driver per character. Call `reset()` after teleporting or resuming a suspended character. Rebind after changing the rig. Invalid inputs return an empty frame. Call `motion.driver.advance(dt, feet, hands)` and read `motion.driver.response` directly when you do not need signal delivery or a copied snapshot.
 
-## Reusable modules
+</details>
+
+<details>
+<summary>Standalone modules for phase sampling, foot support and volume</summary>
 
 - [Phase track](addons/aster_motion/phase_track.gd) interpolates your own row-major control data. Configure with at least two rows. Omit a duplicate terminal frame for loops. Share read-only tracks and keep a separate output buffer per actor.
 - [Foot support](addons/aster_motion/foot_support.gd) smooths load transfer, braking and landing. Call `advance(dt, feet, left_share, vertical_speed, horizontal_speed, squat_rate)` and pass its `support` to the motion driver. Speeds use metres per second. Negative vertical speed means descent. A negative share uses the input ratio.
 - [Volume patch](addons/aster_motion/volume_patch.gd) builds a cage with two anchors, four free points, twelve edges and four tetrahedra. `measure()` converts solved positions to translation and radial change. Supply your own constraint solver and set `motion.driver.response.simulate_inertia = false` to avoid applying inertia twice.
 
-The add-on ships without character meshes, captured motion, native libraries or a cloth solver. See [the demo](demo/main.gd) for a complete visual consumer.
+Supply your own character mesh, bone map and collision calibration. The ribbon constraints model a strip of cloth. See [the demo](demo/main.gd) for a complete visual consumer.
+
+</details>
+
+## Inspect contact frame by frame
+
+Open [Palm contact](demo/contact_lab.tscn) in the full project and press **F6**. The blue trace rises before the palms touch. The orange trace shows applied load. Follow the green trace after release to see the surface recover. Press **Space** to pause, step with **←** and **→**, or drag the timeline.
+
+![Two palm sections meet above a timeline of predicted risk, load and surface compression](docs/contact-preview.png)
+
+The [scene script](demo/contact_lab.gd) sets up 17 body segments and resolves one symmetric contact along a single axis. It passes the load to the add-on and plots three response layers. Values use a normalized scale. The demo precomputes 150 samples at 60 Hz and replays them at quarter speed.
+
+<details>
+<summary>Press F5 to compare left and right foot loads</summary>
+
+Open `project.godot` in Godot and press **F5**. Use Godot 4.5.1 or 4.8 stable on Windows. The demo builds its own skeleton and geometry in GDScript.
+
+- Press **Space** to pause, drag the stage to orbit and press **R** to reset.
+- Choose **Calf** and **Compression**. Raise the left foot load and leave the right at zero. Only the left trace should rise.
+- The preview amplifies displacement **8×**. The graph shows the original values in millimetres.
+
+![A split-color articulated rig with elbow, knee, foot and grip controls next to a live displacement graph](docs/preview.png)
+
+</details>
+
+<details>
+<summary>Press and release a sample in Soft Lab</summary>
+
+Press a spring-loaded cylinder in [Soft Lab](docs/soft_lab.md). Hold **Space**, toggle volume preservation with **V**, and watch the diameter and the two displacement traces. All sample geometry is generated locally. The [local deformation guide](docs/local_deformation.md) covers adding translation handles, cue-driven torso motion, signed volume projection, contact sharing and ribbon constraints. The [sole guide](docs/sole_support.md) explains how to adapt the support signal to a different skeleton.
+
+![Soft Lab shows a compressed test cylinder, a hanging indicator and the displacement traces](docs/press-sample.png)
+
+The example uses animation parameters. Calibrate them for your own assets.
+
+</details>
 
 ## Tests
+
+From the project root, check rig transfer, replay the action catalogue and test surface contact.
+
+```sh
+godot --headless --script res://tests/test_motion_retarget.gd
+godot --headless --script res://tests/test_action_catalog.gd
+godot --headless --script res://tests/test_fitted_patch.gd
+```
+
+<details>
+<summary>More headless tests and the display-dependent pixel test</summary>
 
 Run these commands from the repository root with Godot on your path.
 
 ```sh
 godot --headless --editor --quit
+godot --headless --script res://tests/test_agent.gd
+godot --headless --script res://tests/test_breath.gd
 godot --headless --script res://tests/test_binding.gd
+godot --headless --script res://tests/test_contact_lab.gd
+godot --headless --script res://tests/test_kinetic_biped.gd
+godot --headless --script res://tests/test_deform_palette.gd
+godot --headless --script res://tests/test_performer.gd
+godot --headless --script res://tests/test_motion_rig.gd
 godot --headless --script res://tests/test_layers.gd
 godot --headless --script res://tests/test_volume.gd
+godot --headless --script res://tests/test_articulated_ik.gd
+godot --headless --script res://tests/test_friction_anchor.gd
+godot --headless --script res://tests/test_support_balance.gd
+godot --headless --script res://tests/test_whole_body_reach.gd
+godot --headless --script res://tests/test_momentum_balance.gd
 godot --headless --quit-after 36
 ```
 
-The tests cover two rig layouts, state isolation, replay, contact, landing at 30/60/120 Hz, interpolation, cage winding and displacement recovery. The [MIT license](LICENSE) covers this repository's code, procedural example and documentation.
+The tests cover agent requests, breathing and pose restoration, two rig layouts, state isolation, replay, contact, landing at 30/60/120 Hz, interpolation, cage winding and displacement recovery. The pixel test requires a display. Run `godot --script res://tests/test_material_response.gd` with rendering enabled.
 
-The punch-pad clip and preview show the Aster 02 workshop and the V24 character demo from *绯月宫邸*, an unofficial Touhou Project fan work. Original work by ZUN / Team Shanghai Alice. The MIT license does not cover this footage. The character models and private training project are not included.
+</details>
+
+## Contribute
+
+[Open an issue](https://github.com/29551noname-code/godot-aster-motion/issues) or [send a pull request](https://github.com/29551noname-code/godot-aster-motion/pulls). For clipping or sudden pose changes, include the Godot version, steps to reproduce and the first affected frame. A small procedural rig helps others reproduce the problem. Include the relevant test results with a fix and keep private character assets local.
+
+## License and footage
+
+The [MIT license](LICENSE) covers the code, procedural examples and documentation. The videos and animated previews show the Aster 02 workshop and *绯月宫邸* V24, an unofficial Touhou Project fan work. Original work by ZUN / Team Shanghai Alice. The footage is outside the MIT license. The character models and training project remain private.

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "op": "sample",
+  "steps": [
+    {"id": "walk", "count": 3, "parallel": "wave", "side": -1},
+    {"id": "turn", "side": 1, "degrees": 90},
+    {"id": "jump"}
+  ],
+  "frames": [0, 40, 80, 145, 196, 240, 266]
+}

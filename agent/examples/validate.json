@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "op": "validate",
+  "steps": [
+    {"id": "look", "side": -1, "pitch": 1},
+    {"id": "greet", "side": 1, "mood": "pleased"},
+    {"id": "wait", "seconds": 0.6}
+  ]
+}
