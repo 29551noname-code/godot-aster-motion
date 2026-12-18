@@ -2,6 +2,21 @@
 
 [English](README.md) · [下载插件](https://github.com/29551noname-code/godot-aster-motion/releases/latest) · [MIT 许可证](LICENSE)
 
+<table>
+<tr>
+<td width="68%"><a href="https://raw.githubusercontent.com/29551noname-code/godot-aster-motion/main/docs/showcase/aster-v24-punch.mp4"><img src="docs/showcase/aster-v24-punch.webp" alt="左侧是 Aster 02 公模，右侧是蕾米莉亚。两边同步出拳，命中时下方的短条依次亮起。" width="720"></a></td>
+<td valign="middle" width="32%">
+<strong>让 AI 直接对接公模，用自然语言编排动作。</strong>
+<p>拳靶对照 · V24</p>
+<p>左边是 Aster 02 公模，右边是蕾米莉亚。看完三拳，再用四分之一速度看重拳触靶和回弹。</p>
+<a href="https://raw.githubusercontent.com/29551noname-code/godot-aster-motion/main/docs/showcase/aster-v24-punch.mp4"><strong>下载对比视频</strong></a><br>
+<sub>9.8 s · 1440p60 · MP4</sub>
+</td>
+</tr>
+</table>
+
+这段实录使用 V24 工坊的「拳靶训练」预设。AI 对接和自然语言编排需要在插件之外接入。
+
 Aster Motion 读取角色当前的骨骼姿势、脚底承重和握力，估计左右各八个部位的肌肉起伏、表层滑移、局部受压和惯性位移。动画和逆向运动学继续控制骨骼。你可以把结果交给着色器、形态键或程序网格。
 
 ![实验台左侧是双色骨架，右侧是屈肘、屈膝、脚底承重、握力和位移曲线](docs/preview.png)
@@ -67,3 +82,5 @@ func update_shape(motion, dt: float, support: Vector2, grip: Vector2) -> float:
 - [局部体积代理](addons/aster_motion/volume_patch.gd) 生成两个锚点、四个自由点、十二条边和四个四面体。将外部求解器的结果传给 `measure()` 读取局部平移和半径变化。若由外部求解惯性，设 `motion.driver.response.simulate_inertia = false`，避免叠加。
 
 插件包只包含通用 GDScript 和许可证。角色资产、动作数据、原生物理引擎和布料求解器由项目自行提供。完整仓库另有原创示例和[测试命令](README.md#tests)。
+
+拳靶视频与动图取自 Aster 02 公模工坊和《绯月宫邸》V24 角色试演。《绯月宫邸》是《东方 Project》的非官方同人作品，原作 ZUN／上海爱丽丝幻乐团。MIT 许可不涵盖这些演示画面。角色模型和训练工程未随仓库发布。

@@ -2,6 +2,21 @@
 
 [中文说明](README.zh-CN.md) · [Install the add-on](https://github.com/29551noname-code/godot-aster-motion/releases/latest) · [MIT license](LICENSE)
 
+<table>
+<tr>
+<td width="68%"><a href="https://raw.githubusercontent.com/29551noname-code/godot-aster-motion/main/docs/showcase/aster-v24-punch.mp4"><img src="docs/showcase/aster-v24-punch.webp" alt="Aster 02 on the left and Remilia Scarlet on the right strike their pads in sync. Each hit lights up a bar." width="720"></a></td>
+<td valign="middle" width="32%">
+<strong>Connect AI directly to the base rig and choreograph motion in plain language.</strong>
+<p>Punch pad comparison · V24</p>
+<p>Aster 02 on the left, Remilia Scarlet on the right. Watch three punches, then see the final impact and rebound at quarter speed.</p>
+<a href="https://raw.githubusercontent.com/29551noname-code/godot-aster-motion/main/docs/showcase/aster-v24-punch.mp4"><strong>Download the comparison</strong></a><br>
+<sub>9.8 s · 1440p60 · MP4</sub>
+</td>
+</tr>
+</table>
+
+This recording uses the V24 workshop’s punch-pad preset. AI and natural language input require a separate integration in the host project.
+
 Aster Motion reads a posed `Skeleton3D` and estimates local surface motion for eight regions on each side of the body. Bend an elbow, change grip or shift weight onto a foot. The add-on returns muscle displacement, sliding, compression and inertial offset. Your rig and animation keep control of the bones.
 
 ![A split-color articulated rig with elbow, knee, foot and grip controls next to a live displacement graph](docs/preview.png)
@@ -92,3 +107,5 @@ godot --headless --quit-after 36
 ```
 
 The tests cover two rig layouts, state isolation, replay, contact, landing at 30/60/120 Hz, interpolation, cage winding and displacement recovery. The [MIT license](LICENSE) covers this repository's code, procedural example and documentation.
+
+The punch-pad clip and preview show the Aster 02 workshop and the V24 character demo from *绯月宫邸*, an unofficial Touhou Project fan work. Original work by ZUN / Team Shanghai Alice. The MIT license does not cover this footage. The character models and private training project are not included.
