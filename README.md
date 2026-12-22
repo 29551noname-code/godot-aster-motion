@@ -4,6 +4,10 @@
 
 Walk three steps while waving, turn and jump. Aster Motion turns cues into skeletal poses and movement signals. Reuse the sequence on another rig, then fit the contact points to the new character.
 
+[Try the local JSON API](agent/README.md) · [Run the tests without a character model](#tests)
+
+[TouhouTravel v0.31.0](https://github.com/chengtaoqu97-gif/touhoutravel/releases/tag/v0.31.0) uses Aster Motion for breathing, idle poses and gaze. Its [runtime adapter](https://github.com/chengtaoqu97-gif/touhoutravel/blob/v0.31.0/godot/scripts/player/aster_actor.gd#L225-L255) shows how to blend those signals as a character starts moving. The project also publishes an [integration test](https://github.com/chengtaoqu97-gif/touhoutravel/blob/v0.31.0/tests/aster_motion_integration.gd).
+
 <table>
 <tr>
 <td width="68%"><a href="https://raw.githubusercontent.com/29551noname-code/godot-aster-motion/main/docs/showcase/aster-v24-punch.mp4"><img src="docs/showcase/aster-v24-punch.webp" alt="Aster 02 on the left and Remilia Scarlet on the right strike their pads in sync. Each hit lights up a bar." width="720"></a></td>
@@ -191,7 +195,22 @@ The example uses animation parameters. Calibrate them for your own assets.
 
 ## Tests
 
-From the project root, check rig transfer, replay the action catalogue and test surface contact.
+From a source checkout, use Python 3.9+ and Godot 4.5.1 or 4.8 to check the local API, rig transfer, action playback and contact. The [runner](tools/check_release.py) also sends the walking example through the CLI. It uses only the Python standard library and procedural fixtures.
+
+```sh
+python tools/check_release.py
+python tools/check_release.py --all
+```
+
+The first command should print `5/5 checks passed`. Look for one jump and a yaw of −1.570796 radians at frame 266. Use `--all` for every headless test plus the CLI example. Run the [pixel test](tests/test_material_response.gd) separately with a display. If Godot is outside your PATH, add `--godot "/path/to/godot"`. Each check times out after 90 seconds by default. Use `--timeout 180` on slower machines.
+
+To check a release before publishing, run the command below from the matching source checkout. Replace the two paths with your local ZIPs. Each `--archive` compares the files under `addons/aster_motion/` with the checkout, including the license. It reads the ZIP in place and ignores the demo project outside that directory.
+
+```sh
+python tools/check_release.py --archive path/to/addon.zip --archive path/to/demo.zip
+```
+
+For the V24 demo ZIP or a Godot-only setup, run individual tests from the project root.
 
 ```sh
 godot --headless --script res://tests/test_motion_retarget.gd

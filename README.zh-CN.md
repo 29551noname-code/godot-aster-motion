@@ -4,6 +4,10 @@
 
 让角色走三步，边走边挥手，再转身起跳。Aster Motion 把动作口令转成骨骼姿势和移动信号。换一个角色时，可以沿用同一段动作，再按新骨架调整接触位置。
 
+[接入本地 JSON 接口](agent/README.md#中文快速接入) · [不用角色模型运行测试](#测试和贡献)
+
+[《幻想乡巡游》v0.31.0](https://github.com/chengtaoqu97-gif/touhoutravel/releases/tag/v0.31.0) 用 Aster Motion 控制呼吸、待机姿势和视线。[接入代码](https://github.com/chengtaoqu97-gif/touhoutravel/blob/v0.31.0/godot/scripts/player/aster_actor.gd#L225-L255)展示了角色起步时怎样降低待机动作的权重，同时保留呼吸和眼动。项目也公开了[集成测试](https://github.com/chengtaoqu97-gif/touhoutravel/blob/v0.31.0/tests/aster_motion_integration.gd)。
+
 <table>
 <tr>
 <td width="68%"><a href="https://raw.githubusercontent.com/29551noname-code/godot-aster-motion/main/docs/showcase/aster-v24-punch.mp4"><img src="docs/showcase/aster-v24-punch.webp" alt="左侧是 Aster 02 公模，右侧是蕾米莉亚。两边同步出拳，命中时下方的短条依次亮起。" width="720"></a></td>
@@ -182,7 +186,24 @@ func update_shape(motion, dt: float, support: Vector2, grip: Vector2) -> float:
 
 ## 测试和贡献
 
-在工程根目录用 Godot 运行下面三项测试，分别检查骨架迁移、动作库回放和局部接触。更多命令见[完整测试说明](README.md#tests)。
+从 GitHub 获取仓库源码后，在根目录运行下面的命令。需要 Python 3.9 或更新版本和 Godot 4.5.1 或 4.8。[检查脚本](tools/check_release.py)只用 Python 标准库和程序生成的测试数据。
+
+```sh
+python tools/check_release.py
+python tools/check_release.py --all
+```
+
+第一条命令检查本地接口、骨架迁移、动作回放和局部接触，再通过命令行运行行走示例。看到 `5/5 checks passed` 表示五项都通过。示例在第 266 帧结束，累计跳跃一次，向右转了 90 度（约 −1.570796 弧度）。
+
+第二条命令运行所有无界面测试和行走示例。[像素测试](tests/test_material_response.gd)需要显示环境，请单独运行 `godot --script res://tests/test_material_response.gd`。如果系统找不到 Godot，在命令末尾加上 `--godot "Godot 可执行文件的完整路径"`。每项默认最多运行 90 秒，较慢的机器可以加 `--timeout 180`。
+
+发布前可以从对应版本的源码目录检查插件包和示例包。把下面两个路径换成本机 ZIP 文件的路径。脚本直接读取压缩包，逐个比对 `addons/aster_motion/` 下的文件，包括许可证。示例工程中这个目录以外的文件不参与比对。
+
+```sh
+python tools/check_release.py --archive path/to/addon.zip --archive path/to/demo.zip
+```
+
+使用 V24 示例工程压缩包或只装了 Godot 时，可以在工程根目录逐项运行。更多命令见[完整测试说明](README.md#tests)。
 
 ```sh
 godot --headless --script res://tests/test_motion_retarget.gd
